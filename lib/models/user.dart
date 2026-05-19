@@ -1,9 +1,9 @@
 class User {
-  String name;
-  int age;
-  List<String> proffesions;
+  String? name;
+  int? age;
+  List<String>? proffesions;
 
-  User({required this.name, required this.age, required this.proffesions});
+  User({this.name = '', this.age, this.proffesions}) : assert(name != null);
 }
 
 

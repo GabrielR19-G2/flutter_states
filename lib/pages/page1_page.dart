@@ -1,3 +1,5 @@
+import 'package:estados/models/user.dart';
+import 'package:estados/services/usuario_service.dart';
 import 'package:flutter/material.dart';
 
 class Page1Page extends StatelessWidget {
@@ -7,9 +9,20 @@ class Page1Page extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('Pagina 1')),
-      body: InfoUser(),
+      body: StreamBuilder(
+        stream: usuarioService.usuarioStream,
+        builder: (BuildContext context, AsyncSnapshot<User> snapshot) {
+          return snapshot.hasData
+              ? InfoUser(user: usuarioService.user)
+              : Center(child: Text('No hay información del usuario'));
+          // Container(
+          //   child: usuarioService.existeUser
+          //      ,
+          // );
+        },
+      ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => Navigator.pushNamed(context, 'pagina2'),
+        onPressed: () => Navigator.pushNamed(context, "pagina2"),
         child: Icon(Icons.accessibility_new),
       ),
     );
@@ -17,7 +30,8 @@ class Page1Page extends StatelessWidget {
 }
 
 class InfoUser extends StatelessWidget {
-  const InfoUser({super.key});
+  final User user;
+  const InfoUser({super.key, required this.user});
 
   @override
   Widget build(BuildContext context) {
@@ -36,8 +50,8 @@ class InfoUser extends StatelessWidget {
           ),
 
           Divider(),
-          ListTile(title: Text('Name: ')),
-          ListTile(title: Text('Age: ')),
+          ListTile(title: Text('Name: ${user.name}')),
+          ListTile(title: Text('Age: ${user.age}')),
 
           Text(
             'Profesiones',
